@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Resale Value Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            🚗 Vehicle Resale Calculator
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text">Dark Mode</span>
+        </button>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Predict Your Vehicle's Resale Value</h1>
+            <p>Get accurate resale value predictions based on comprehensive vehicle data</p>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>📝 Vehicle Details</h2>
+                <form id="vehicleForm">
+                    <div class="form-group">
+                        <label for="brand">Brand/Manufacturer *</label>
+                        <select id="brand" required>
+                            <option value="">Select Brand</option>
+                            <option value="Maruti Suzuki">Maruti Suzuki</option>
+                            <option value="Hyundai">Hyundai</option>
+                            <option value="Tata">Tata</option>
+                            <option value="Mahindra">Mahindra</option>
+                            <option value="Honda">Honda</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Ford">Ford</option>
+                            <option value="Kia">Kia</option>
+                            <option value="Renault">Renault</option>
+                            <option value="Volkswagen">Volkswagen</option>
+                            <option value="Skoda">Skoda</option>
+                            <option value="MG">MG</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="model">Model Name *</label>
+                        <input type="text" id="model" placeholder="e.g., Swift, Creta, Nexon" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="purchaseYear">Purchase Year *</label>
+                            <input type="number" id="purchaseYear" min="2000" max="2025" placeholder="2020" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="purchasePrice">Purchase Price (₹) *</label>
+                            <input type="number" id="purchasePrice" placeholder="500000" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="kmDriven">Kilometers Driven *</label>
+                            <input type="number" id="kmDriven" placeholder="50000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fuelType">Fuel Type *</label>
+                            <select id="fuelType" required>
+                                <option value="">Select Fuel</option>
+                                <option value="Petrol">Petrol</option>
+                                <option value="Diesel">Diesel</option>
+                                <option value="CNG">CNG</option>
+                                <option value="Electric">Electric</option>
+                                <option value="Hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="transmission">Transmission *</label>
+                            <select id="transmission" required>
+                                <option value="">Select Type</option>
+                                <option value="Manual">Manual</option>
+                                <option value="Automatic">Automatic</option>
+                                <option value="AMT">AMT</option>
+                                <option value="CVT">CVT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="owners">Number of Owners *</label>
+                            <select id="owners" required>
+                                <option value="">Select</option>
+                                <option value="1">1st Owner</option>
+                                <option value="2">2nd Owner</option>
+                                <option value="3">3rd Owner</option>
+                                <option value="4">4+ Owners</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="condition">Vehicle Condition *</label>
+                        <select id="condition" required>
+                            <option value="">Select Condition</option>
+                            <option value="Excellent">Excellent (Like New)</option>
+                            <option value="Good">Good (Well Maintained)</option>
+                            <option value="Fair">Fair (Minor Issues)</option>
+                            <option value="Poor">Poor (Major Repairs Needed)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceHistory">Service History *</label>
+                        <select id="serviceHistory" required>
+                            <option value="">Select</option>
+                            <option value="Full">Full Service History</option>
+                            <option value="Partial">Partial Service History</option>
+                            <option value="None">No Service History</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">Calculate Resale Value</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>💰 Predicted Resale Value</h2>
+                <div id="resultSection" class="hidden">
+                    <div class="result-container">
+                        <div class="result-value" id="resaleValue">₹0</div>
+                        <div class="result-label">Estimated Resale Value</div>
+                        
+                        <div class="info-cards">
+                            <div class="info-card">
+                                <div class="info-card-value" id="depreciationPercent">0%</div>
+                                <div class="info-card-label">Depreciation</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-card-value" id="vehicleAge">0</div>
+                                <div class="info-card-label">Years Old</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-card-value" id="priceRange">₹0</div>
+                                <div class="info-card-label">Price Range</div>
+                            </div>
+                        </div>
+
+                        <div class="depreciation-chart">
+                            <h3 style="margin-bottom: 1rem;">Depreciation Breakdown</h3>
+                            <div class="chart-bar">
+                                <span class="chart-label">Age Factor</span>
+                                <div class="chart-progress">
+                                    <div class="chart-fill" id="ageFactor" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="chart-bar">
+                                <span class="chart-label">Mileage</span>
+                                <div class="chart-progress">
+                                    <div class="chart-fill" id="mileageFactor" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="chart-bar">
+                                <span class="chart-label">Condition</span>
+                                <div class="chart-progress">
+                                    <div class="chart-fill" id="conditionFactor" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="chart-bar">
+                                <span class="chart-label">Ownership</span>
+                                <div class="chart-progress">
+                                    <div class="chart-fill" id="ownershipFactor" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="placeholderSection">
+                    <div style="text-align: center; padding: 3rem 1rem; color: var(--text-secondary);">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">📊</div>
+                        <p style="font-size: 1.1rem;">Fill in the vehicle details to get an accurate resale value prediction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="factors">
+            <h3>Factors Affecting Resale Value</h3>
+            <div class="factor-item">
+                <span class="factor-icon">📅</span>
+                <span><strong>Vehicle Age:</strong> Newer vehicles retain more value</span>
+            </div>
+            <div class="factor-item">
+                <span class="factor-icon">🛣️</span>
+                <span><strong>Kilometers Driven:</strong> Lower mileage increases resale value</span>
+            </div>
+            <div class="factor-item">
+                <span class="factor-icon">⚙️</span>
+                <span><strong>Condition:</strong> Well-maintained vehicles fetch better prices</span>
+            </div>
+            <div class="factor-item">
+                <span class="factor-icon">👥</span>
+                <span><strong>Number of Owners:</strong> Fewer owners means higher value</span>
+            </div>
+            <div class="factor-item">
+                <span class="factor-icon">🔧</span>
+                <span><strong>Service History:</strong> Complete records add credibility and value</span>
+            </div>
+            <div class="factor-item">
+                <span class="factor-icon">⚡</span>
+                <span><strong>Fuel Type & Transmission:</strong> Popular variants have better demand</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Vehicle Resale Calculator | Disclaimer: Predictions are estimates based on various factors</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
